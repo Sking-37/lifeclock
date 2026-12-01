@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/reminder_screen_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingLeft="28dp"
+        android:paddingTop="76dp"
+        android:paddingRight="28dp"
+        android:paddingBottom="48dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.24"
+            android:text="IMPORTANT MOMENT"
+            android:textColor="#ff9d5c"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/reminder_intensity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/reminder_badge_bg"
+            android:paddingLeft="11dp"
+            android:paddingTop="4dp"
+            android:paddingRight="11dp"
+            android:paddingBottom="4dp"
+            android:text="重要时刻提醒"
+            android:textColor="#ffd2ad"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/reminder_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="提醒事项"
+            android:textColor="#f6f9ff"
+            android:textSize="32sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/reminder_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="monospace"
+            android:text="09:00"
+            android:textColor="#ff9d5c"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/reminder_detail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:textColor="#b8c7d8"
+            android:textSize="15sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="34dp"
+            android:background="#1e2a38" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="LifeClock · 重要时刻"
+            android:textColor="#55697f"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/reminder_ack"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="30dp"
+            android:background="@drawable/reminder_button_bg"
+            android:text="知道了"
+            android:textColor="#241006"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/reminder_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:textColor="#6f849b"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>

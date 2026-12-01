@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#05080e</item>
+        <item name="android:statusBarColor">#05080e</item>
+        <item name="android:navigationBarColor">#05080e</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#0ea5e9</item>
+    </style>
+
+    <style name="ReminderTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#05080e</item>
+        <item name="android:statusBarColor">#05080e</item>
+        <item name="android:navigationBarColor">#05080e</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:colorAccent">#ff9d5c</item>
+    </style>
+</resources>

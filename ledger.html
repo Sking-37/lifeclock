@@ -18,7 +18,7 @@
 <div class="ambient" aria-hidden="true"></div>
 
 <header class="ledger-nav">
-  <a class="brand" href="/" aria-label="返回 LifeClock 计算器">
+  <a class="brand" href="index.html" aria-label="返回 LifeClock 计算器">
     <span class="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="9"></circle>
@@ -36,7 +36,7 @@
       <span id="navDate">—</span>
       <b id="navTime">--:--:--.---</b>
     </div>
-    <a class="nav-back" href="/">
+    <a class="nav-back" href="index.html">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M11 6l-6 6 6 6"></path>
       </svg>
@@ -56,7 +56,7 @@
       <div class="rate-pill">
         <span class="rate-label">当前时薪</span>
         <b id="rateValue">—</b>
-        <a href="/">修改薪资</a>
+        <a href="index.html">修改薪资</a>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
 
   <div class="rate-warning" id="rateWarning" hidden>
     还没有可用的时薪，账本暂时只能记录金额。先回到计算器填写月薪，这里就能换算工作时长。
-    <a href="/">去设置月薪</a>
+    <a href="index.html">去设置月薪</a>
   </div>
 
   <section class="ledger-body">
@@ -151,7 +151,7 @@
           <div class="highlight"><dt>每小时工资</dt><dd id="baseRate">—</dd></div>
         </dl>
         <p class="rate-note">时薪来自计算器的薪资、假期与工时设置。修改后回到本页会自动同步。</p>
-        <a class="rate-link" href="/">去计算器调整薪资 →</a>
+        <a class="rate-link" href="index.html">去计算器调整薪资 →</a>
       </div>
 
     </aside>
@@ -191,6 +191,52 @@
     <span class="quote-mark">“</span>
     <p>价格是标签，时间是代价。</p>
     <span class="quote-source">LIFECLOCK / WORK × MONEY</span>
+  </section>
+
+  <section class="panel reminder-panel" id="reminderSection" aria-labelledby="reminderTitle">
+    <div class="reminder-head">
+      <div class="reminder-head-copy">
+        <span class="panel-eyebrow reminder-eyebrow">IMPORTANT MOMENTS</span>
+        <h2 id="reminderTitle">重要时刻的提醒</h2>
+        <p class="reminder-sub">把需要记住的日期交给系统，到点在手机上提醒你。</p>
+      </div>
+      <div class="reminder-head-actions">
+        <button type="button" class="reminder-add" id="addReminderBtn">+ 新建提醒</button>
+        <div class="reminder-master">
+          <label class="switch">
+            <input type="checkbox" id="remindersEnabled" />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="sr-only">启用重要时刻提醒</span>
+          </label>
+          <span class="reminder-master-label">启用提醒</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reminder-permission" id="reminderPermissionBar" hidden>
+      <div class="permission-chips">
+        <div class="permission-chip" id="permissionNotifications">
+          <span>通知权限</span><b>—</b>
+          <button type="button" data-permission="notifications">去开启</button>
+        </div>
+        <div class="permission-chip" id="permissionExact">
+          <span>精确闹钟</span><b>—</b>
+          <button type="button" data-permission="exact">去开启</button>
+        </div>
+        <div class="permission-chip" id="permissionFullscreen">
+          <span>全屏提醒</span><b>—</b>
+          <button type="button" data-permission="fullscreen">去开启</button>
+        </div>
+      </div>
+      <div class="permission-actions">
+        <button type="button" class="reminder-test" id="testReminderBtn">发送测试提醒</button>
+        <button type="button" class="reminder-battery" id="batterySettingsBtn">后台运行设置</button>
+      </div>
+    </div>
+
+    <p class="reminder-env" id="reminderEnvNote" hidden></p>
+    <div class="reminder-list" id="reminderList"></div>
+    <p class="reminder-note">提醒数据保存在本机；关闭“启用提醒”后会取消系统调度，但不会删除记录。</p>
   </section>
 
   <section class="panel stats-panel" aria-labelledby="statsTitle">
@@ -284,6 +330,121 @@
   <span>数据仅保存在本地浏览器</span>
 </footer>
 
+
+<div class="reminder-modal" id="reminderModal" hidden>
+  <div class="reminder-backdrop" data-close-reminder></div>
+  <div class="reminder-dialog" role="dialog" aria-modal="true" aria-labelledby="reminderDialogTitle">
+    <div class="reminder-dialog-head">
+      <div>
+        <span class="panel-eyebrow reminder-eyebrow">REMINDER</span>
+        <h3 id="reminderDialogTitle">新建提醒</h3>
+      </div>
+      <button type="button" class="reminder-close" data-close-reminder aria-label="关闭">×</button>
+    </div>
+
+    <form id="reminderForm" novalidate>
+      <div class="reminder-field">
+        <label for="reminderTitleInput">事项</label>
+        <input type="text" id="reminderTitleInput" maxlength="60" placeholder="例如：体检、家人生日、续费" />
+      </div>
+
+      <div class="reminder-field">
+        <label for="reminderDetailInput">具体内容 <span>选填</span></label>
+        <textarea id="reminderDetailInput" rows="2" maxlength="200" placeholder="补充需要记住的细节"></textarea>
+      </div>
+
+      <label class="reminder-check">
+        <input type="checkbox" id="reminderShowDetail" />
+        <span>提醒弹窗中显示具体内容</span>
+      </label>
+
+      <div class="reminder-field">
+        <span class="reminder-label">提醒规则</span>
+        <div class="reminder-segmented" id="reminderModeGroup" role="group" aria-label="提醒规则">
+          <button type="button" data-mode="once" class="active">一次性</button>
+          <button type="button" data-mode="yearly">每年</button>
+          <button type="button" data-mode="weekly">每周</button>
+          <button type="button" data-mode="monthly">每月</button>
+        </div>
+      </div>
+
+      <div class="reminder-date-fields" id="reminderDateField">
+        <div class="reminder-field">
+          <label for="reminderDate">提醒日期</label>
+          <input type="date" id="reminderDate" />
+        </div>
+      </div>
+
+      <div class="reminder-field" id="reminderWeeklyField" hidden>
+        <span class="reminder-label">每周几</span>
+        <div class="reminder-weekdays" id="reminderWeekdays" role="group" aria-label="选择星期">
+          <button type="button" data-weekday="1">一</button>
+          <button type="button" data-weekday="2">二</button>
+          <button type="button" data-weekday="3">三</button>
+          <button type="button" data-weekday="4">四</button>
+          <button type="button" data-weekday="5">五</button>
+          <button type="button" data-weekday="6">六</button>
+          <button type="button" data-weekday="0">日</button>
+        </div>
+      </div>
+
+      <div class="reminder-field" id="reminderMonthlyField" hidden>
+        <label for="reminderMonthDay">每月几号</label>
+        <select id="reminderMonthDay"></select>
+        <p class="reminder-hint">29–31 日在短月按当月最后一天提醒。</p>
+      </div>
+
+      <div class="reminder-field">
+        <span class="reminder-label">提醒时间</span>
+        <div id="reminderSingleTime">
+          <input type="time" id="reminderTime" value="09:00" />
+        </div>
+        <div id="reminderTimeSlots" hidden>
+          <div class="reminder-slots" id="reminderSlots"></div>
+          <button type="button" class="reminder-add-slot" id="addTimeSlotBtn">+ 添加时段</button>
+          <p class="reminder-hint">高强度提醒会按这些时间重复；点击“知道了”后停止当天后续提醒。</p>
+        </div>
+      </div>
+
+      <div class="reminder-field">
+        <span class="reminder-label">提醒强度</span>
+        <div class="intensity-grid" id="reminderIntensityGroup" role="group" aria-label="提醒强度">
+          <button type="button" data-intensity="low" class="active">
+            <b>低</b><span>顶部消息通知</span>
+          </button>
+          <button type="button" data-intensity="medium">
+            <b>中</b><span>手机界面弹窗</span>
+          </button>
+          <button type="button" data-intensity="high">
+            <b>高</b><span>分时段多次提醒</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="reminder-preview" id="reminderPreview">—</p>
+      <p class="reminder-form-error" id="reminderFormError" hidden></p>
+
+      <div class="reminder-form-actions">
+        <button type="button" class="reminder-cancel" data-close-reminder>取消</button>
+        <button type="submit" class="reminder-save">保存提醒</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="reminder-modal reminder-confirm-modal" id="reminderConfirm" hidden>
+  <div class="reminder-backdrop" data-close-confirm></div>
+  <div class="reminder-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="reminderConfirmTitle">
+    <h3 id="reminderConfirmTitle">删除这条提醒？</h3>
+    <p id="reminderConfirmMessage">删除后无法恢复。</p>
+    <div class="reminder-form-actions">
+      <button type="button" class="reminder-cancel" data-close-confirm>取消</button>
+      <button type="button" class="reminder-danger" id="reminderConfirmDelete">删除</button>
+    </div>
+  </div>
+</div>
+
 <script src="ledger.js?v=2"></script>
+<script src="reminders.js?v=1"></script>
 </body>
 </html>

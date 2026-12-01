@@ -51,3 +51,12 @@ vendor/
 # Local GitHub upload token (never commit)
 github_token.txt
 .github_token
+
+# Local packaged builds and signing keys (never commit)
+release/
+*.keystore
+keystore-password.txt
+
+# Android local builds
+android/build/
+*.apk
